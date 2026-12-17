@@ -2373,8 +2373,13 @@
 ${shareUrl}`, "تم نسخ رابط العطر للمشاركة 🔗");
     });
 
+    // Whole bundle card is tappable: adds the bundle and opens the cart
     document.querySelectorAll("[data-add-bundle]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      const card = btn.parentElement;
+      card.style.cursor = "pointer";
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+      const addBundle = () => {
         const key = btn.dataset.addBundle;
         if (key === "bundle-mini-3") {
           [10, 18, 56].forEach((id) => addToCart(id, 1));
@@ -2383,6 +2388,11 @@ ${shareUrl}`, "تم نسخ رابط العطر للمشاركة 🔗");
           [8, 47].forEach((id) => addToCart(id, 1));
           showToast("تمت إضافة باقة الهدايا المزدوجة للسلة 💎");
         }
+        openCart();
+      };
+      card.addEventListener("click", addBundle);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); addBundle(); }
       });
     });
 
