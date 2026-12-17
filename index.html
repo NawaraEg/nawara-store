@@ -107,6 +107,12 @@
           <span>إنستجرام</span>
         </button>
 
+        <button id="btnOpenWishlist" type="button" aria-label="قائمة الأمنيات" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-[#d9cebc] bg-white/80 hover:bg-white text-[#3d382c] text-xs sm:text-sm font-bold transition cursor-pointer">
+          <span class="text-[#b4473f] text-base leading-none">♥</span>
+          <span class="hidden sm:inline">الأمنيات</span>
+          <span id="wishBadge" class="num inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#3d382c] text-white text-[11px] font-extrabold">0</span>
+        </button>
+
         <button id="btnOpenCart" type="button" class="relative inline-flex items-center gap-2 px-4 py-2 rounded-full btn-primary text-xs sm:text-sm font-bold shadow-sm cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
           <span>السلة</span>
@@ -462,6 +468,7 @@
             <button id="btnDetailQuickWa" type="button" class="px-5 py-3.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
               اطلب واتساب
             </button>
+            <button id="btnDetailWish" type="button" data-wish="" aria-label="أضف لقائمة الأمنيات" class="px-4 py-3.5 rounded-full border border-[#d9cebc] bg-[#faf8f4] hover:border-[#b8985a] text-[#b4473f] text-base leading-none font-bold transition cursor-pointer">♡</button>
             <button id="btnDetailShare" type="button" title="نسخ رابط العطر" class="px-4 py-3.5 rounded-full border border-[#d9cebc] bg-[#faf8f4] hover:border-[#b8985a] text-[#3d382c] text-xs font-bold transition cursor-pointer">
               🔗 مشاركة
             </button>
@@ -704,6 +711,18 @@
   <!-- Quick View Modal -->
   <div id="quickViewOverlay" class="hidden fixed inset-0 z-40 bg-[#26221a]/60 flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-label="عرض سريع">
     <div id="quickViewBox" class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto shadow-2xl"></div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div id="wishOverlay" class="hidden fixed inset-0 z-40 bg-[#26221a]/60 flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-label="قائمة الأمنيات">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#efe9dd]">
+        <h3 class="font-serif-ar text-lg font-bold text-[#26221a]">♥ قائمة الأمنيات</h3>
+        <button type="button" data-wish-close="true" aria-label="إغلاق" class="w-9 h-9 rounded-full bg-[#f6f2ea] text-[#3d382c] font-extrabold text-lg cursor-pointer">✕</button>
+      </div>
+      <div id="wishList" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+      <p class="px-5 pb-4 text-[11px] text-[#7a7160]">القائمة محفوظة على جهازك بس.</p>
+    </div>
   </div>
 
   <!-- Toast Container -->
@@ -1960,6 +1979,7 @@
                   <span class="text-xs font-bold text-[#7a7160]">ج.م</span>
                   ${p.oldPrice ? `<span class="num text-xs text-[#aba190] line-through mr-1">${fmt(p.oldPrice)}</span>` : ""}
                   <button type="button" data-quick-view="${p.id}" data-stop-card="true" class="mr-auto px-3 py-1 rounded-full border border-[#d9cebc] bg-[#faf8f4] hover:border-[#b8985a] text-[#3d382c] text-[11px] font-bold cursor-pointer">👁 عرض سريع</button>
+                  <button type="button" data-wish="${p.id}" data-stop-card="true" aria-label="أضف لقائمة الأمنيات" aria-pressed="${isWished(p.id)}" class="w-7 h-7 shrink-0 rounded-full border border-[#d9cebc] bg-[#faf8f4] hover:border-[#b8985a] text-[#b4473f] text-base leading-none cursor-pointer">${isWished(p.id) ? "♥" : "♡"}</button>
                 </div>
 
                 ${qty > 0 ? `
@@ -2655,6 +2675,7 @@ ${shareUrl}`, "تم نسخ رابط العطر للمشاركة 🔗");
           <div class="flex gap-2 pt-1">
             <button type="button" data-qv-add="${p.id}" class="flex-1 py-3 rounded-full btn-primary text-sm font-bold cursor-pointer">+ أضف للسلة</button>
             <button type="button" data-qv-open="${p.id}" class="px-4 py-3 rounded-full border border-[#d9cebc] bg-[#faf8f4] hover:border-[#b8985a] text-[#3d382c] text-xs font-bold cursor-pointer">صفحة العطر ←</button>
+            <button type="button" data-wish="${p.id}" aria-label="أضف لقائمة الأمنيات" aria-pressed="${isWished(p.id)}" class="w-12 shrink-0 rounded-full border border-[#d9cebc] bg-[#faf8f4] hover:border-[#b8985a] text-[#b4473f] text-xl leading-none cursor-pointer">${isWished(p.id) ? "♥" : "♡"}</button>
           </div>
         </div>`;
       document.getElementById("quickViewOverlay").classList.remove("hidden");
@@ -2714,7 +2735,10 @@ ${shareUrl}`, "تم نسخ رابط العطر للمشاركة 🔗");
             <h4 class="text-xs font-extrabold text-[#26221a] leading-snug line-clamp-2" title="${p.name}">${p.name}</h4>
             <div class="flex items-center justify-between gap-1">
               <span class="num text-sm font-extrabold text-[#3d382c]">${fmt(p.price)} <span class="text-[10px] text-[#7a7160]">ج.م</span></span>
-              <button type="button" data-quick-view="${p.id}" aria-label="عرض سريع" class="px-2 py-0.5 rounded-full border border-[#d9cebc] bg-[#faf8f4] text-[10px] font-bold text-[#3d382c] cursor-pointer">👁 سريع</button>
+              <span class="flex items-center gap-1">
+                <button type="button" data-quick-view="${p.id}" aria-label="عرض سريع" class="px-2 py-0.5 rounded-full border border-[#d9cebc] bg-[#faf8f4] text-[10px] font-bold text-[#3d382c] cursor-pointer">👁 سريع</button>
+                <button type="button" data-wish="${p.id}" aria-label="أضف لقائمة الأمنيات" aria-pressed="${isWished(p.id)}" class="w-6 h-6 rounded-full border border-[#d9cebc] bg-[#faf8f4] text-[#b4473f] text-sm leading-none cursor-pointer">${isWished(p.id) ? "♥" : "♡"}</button>
+              </span>
             </div>
           </div>
         </article>`;
@@ -2743,6 +2767,112 @@ ${shareUrl}`, "تم نسخ رابط العطر للمشاركة 🔗");
         if (card) openProductPage(Number(card.dataset.brandCard));
       });
     })();
+
+    // ===== Wishlist (saved on this device only) =====
+    function loadWish() {
+      try {
+        const v = JSON.parse(localStorage.getItem("nawara_wishlist_v1") || "[]");
+        return Array.isArray(v) ? v.map(Number) : [];
+      } catch (e) { return []; }
+    }
+    function saveWish(list) {
+      try { localStorage.setItem("nawara_wishlist_v1", JSON.stringify(list)); } catch (e) {}
+    }
+    function isWished(id) {
+      return loadWish().includes(Number(id));
+    }
+    function refreshWishUI() {
+      const list = loadWish();
+      const badge = document.getElementById("wishBadge");
+      if (badge) badge.textContent = list.length;
+      const detailBtn = document.getElementById("btnDetailWish");
+      if (detailBtn) detailBtn.dataset.wish = state.activeProductId || "";
+      document.querySelectorAll("[data-wish]").forEach((b) => {
+        const on = list.includes(Number(b.dataset.wish));
+        b.textContent = on ? "♥" : "♡";
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (!document.getElementById("wishOverlay").classList.contains("hidden")) renderWishList();
+    }
+    function toggleWish(id) {
+      id = Number(id);
+      if (!id) return;
+      let list = loadWish();
+      const p = PRODUCTS.find((x) => x.id === id);
+      if (list.includes(id)) {
+        list = list.filter((x) => x !== id);
+        showToast("اتشال من قائمة الأمنيات");
+      } else {
+        list.push(id);
+        if (p) showToast(`"${p.name}" اتضاف لقائمة الأمنيات ♥`);
+      }
+      saveWish(list);
+      refreshWishUI();
+    }
+    function renderWishList() {
+      const box = document.getElementById("wishList");
+      const items = loadWish().map((id) => PRODUCTS.find((x) => x.id === id)).filter(Boolean);
+      if (!items.length) {
+        box.innerHTML = `<div class="text-center py-10 text-sm text-[#7a7160]">قائمة الأمنيات فاضية. دوس على ♡ في أي عطر عشان تحفظه هنا.</div>`;
+        return;
+      }
+      box.innerHTML = items.map((p) => `
+        <div class="flex items-center gap-3 rounded-2xl border border-[#e7dfd1] p-2.5">
+          <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" data-wish-view="${p.id}" class="w-16 h-16 rounded-xl object-cover bg-[#f6f2ea] cursor-pointer" />
+          <div class="flex-1 min-w-0">
+            <div class="text-xs font-extrabold text-[#26221a] line-clamp-2 cursor-pointer" data-wish-view="${p.id}">${p.name}</div>
+            <div class="num text-sm font-extrabold text-[#3d382c] mt-0.5">${fmt(p.price)} <span class="text-[10px] text-[#7a7160]">ج.م</span></div>
+          </div>
+          <div class="flex flex-col gap-1.5 shrink-0">
+            <button type="button" data-wish-tocart="${p.id}" class="px-3 py-1.5 rounded-full btn-primary text-[11px] font-bold cursor-pointer">نقل للسلة</button>
+            <button type="button" data-wish-remove="${p.id}" class="px-3 py-1.5 rounded-full border border-[#d9cebc] bg-[#faf8f4] text-[11px] font-bold text-[#3d382c] cursor-pointer">حذف ✕</button>
+          </div>
+        </div>`).join("");
+    }
+    function openWishlist() {
+      renderWishList();
+      document.getElementById("wishOverlay").classList.remove("hidden");
+    }
+    function closeWishlist() {
+      document.getElementById("wishOverlay").classList.add("hidden");
+    }
+    document.addEventListener("click", (e) => {
+      const w = e.target.closest("[data-wish]");
+      if (w) {
+        e.stopPropagation();
+        e.preventDefault();
+        toggleWish(w.dataset.wish);
+      }
+    }, true);
+    document.getElementById("btnOpenWishlist").addEventListener("click", openWishlist);
+    document.getElementById("wishOverlay").addEventListener("click", (e) => {
+      if (e.target.id === "wishOverlay" || e.target.closest("[data-wish-close]")) { closeWishlist(); return; }
+      const rm = e.target.closest("[data-wish-remove]");
+      if (rm) { toggleWish(rm.dataset.wishRemove); return; }
+      const mv = e.target.closest("[data-wish-tocart]");
+      if (mv) {
+        const id = Number(mv.dataset.wishTocart);
+        addToCart(id, 1);
+        saveWish(loadWish().filter((x) => x !== id));
+        refreshWishUI();
+        return;
+      }
+      const v = e.target.closest("[data-wish-view]");
+      if (v) { closeWishlist(); openProductPage(Number(v.dataset.wishView)); }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeWishlist();
+    });
+    (function () {
+      const orig = openProductPage;
+      openProductPage = function (...args) {
+        const r = orig.apply(this, args);
+        refreshWishUI();
+        return r;
+      };
+    })();
+    window.addEventListener("hashchange", () => setTimeout(refreshWishUI, 0));
+    refreshWishUI();
 
     window.addEventListener("popstate", syncRouteFromHash);
     window.addEventListener("hashchange", syncRouteFromHash);
