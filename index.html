@@ -2471,6 +2471,14 @@ ${shareUrl}`, "تم نسخ رابط العطر للمشاركة 🔗");
     });
 
     document.getElementById("btnOrderWhatsApp").addEventListener("click", () => openWhatsAppOrder(null));
+
+    // Hide WhatsApp order buttons until a WhatsApp number is set in STORE_CONFIG
+    if (!STORE_CONFIG.whatsappNumber) {
+      ["btnOrderWhatsApp", "btnDetailQuickWa"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = "none";
+      });
+    }
     document.getElementById("btnOrderInstagram").addEventListener("click", () => {
       if (getCartItems().length === 0) {
         showToast("أضف منتج واحد على الأقل للسلة أولاً");
