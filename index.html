@@ -2034,7 +2034,7 @@
       pageEl.classList.remove("hidden", "page-enter");
       void pageEl.offsetWidth;
       pageEl.classList.add("page-enter");
-      document.title = `${p.name} | Nawara — Bags & Fragrances`;
+      document.title = `${p.name} | نوارة Nawara`;
 
       document.getElementById("detailBreadcrumb").textContent = `المتجر / ${GENDER_LABELS[p.gender]} / ${p.name}`;
       const gMeta = getGradeMeta(p.grade);
@@ -2198,7 +2198,7 @@
       state.activeProductId = null;
       document.getElementById("productPageView").classList.add("hidden");
       document.getElementById("homeView").classList.remove("hidden");
-      document.title = "Nawara — Bags & Fragrances | متجر نوارة للعطور";
+      document.title = "Nawara نوارة | عطور وبرفانات أونلاين في مصر — سيت هدايا وعطور أصلية";
       if (!fromPopState) {
         try { history.pushState({ view: "home" }, "", "#catalog"); } catch (e) {}
       }
