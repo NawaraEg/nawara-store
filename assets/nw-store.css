@@ -1,7 +1,7 @@
 :root{--bg:#fff;--ink:#111;--muted:#6b6b6b;--accent:#111;--gold:#b08d4a;--line:#ece7dc;--soft:#faf8f3;--imgbg:#f6f3ee;--phbg:linear-gradient(160deg,#f6f3ee,#ebe5d9);--phink:#8a6d35}
 body{padding-bottom:calc(90px + env(safe-area-inset-bottom));overflow-x:clip}
 .bar{background:#111;color:#d9c08a;text-align:center;font:600 12px 'Cairo';padding:7px 10px;letter-spacing:.02em}
-.hd{position:sticky;top:31px;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hd-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;max-width:1200px;margin:0 auto;padding:8px 14px 6px}
 .logo{text-align:center;line-height:1}.logo b{display:block;font:600 28px 'Cormorant Garamond',serif;letter-spacing:.22em;color:#111}.logo small{font:700 8.5px 'Cairo';letter-spacing:.34em;color:var(--gold)}
 .ic{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;position:relative;color:#111}
