@@ -100,7 +100,7 @@
         <label for="coPay">طريقة السداد</label><select id="coPay">${PAY.map((g) => `<option>${g}</option>`).join("")}</select>
         <label for="coRef">رقم مرجع التحويل</label><input id="coRef" inputmode="text" autocomplete="off" placeholder="الرقم اللي في رسالة أو إيصال التحويل"><div class="nw-err" id="coRefErr"></div>
         <label for="coSender">اسم صاحب التحويل</label><input id="coSender" autocomplete="off" placeholder="الاسم اللي التحويل طالع بيه"><div class="nw-err" id="coSenderErr"></div>
-${LIVE ? "" : `        <div class="nw-tr"><b>التحويل</b><p>حوّل المبلغ (أو 50% منه لو اخترت الحجز) على رقم التحويل:</p><div class="nw-trn" dir="ltr">رقم التحويل هيتحط هنا</div><p class="nw-small">ده مش رقم الواتساب.</p>
+${LIVE ? (window.NW_TRANSFER ? `<div class="nw-tr"><b>التحويل</b><p>حوّل المبلغ (أو 50% منه لو اخترت الحجز) على InstaPay:</p><div class="nw-trn" dir="ltr">${esc(window.NW_TRANSFER)}</div><p class="nw-small">ده رقم التحويل، مش رقم الواتساب. اكتب تحت رقم مرجع التحويل واسم صاحبه.</p></div>` : "") : `        <div class="nw-tr"><b>التحويل</b><p>حوّل المبلغ (أو 50% منه لو اخترت الحجز) على رقم التحويل:</p><div class="nw-trn" dir="ltr">رقم التحويل هيتحط هنا</div><p class="nw-small">ده مش رقم الواتساب.</p>
         <label for="coShot">صورة إيصال التحويل (سكرين شوت)</label><input id="coShot" type="file" accept="image/*"><div class="nw-err" id="coShotErr"></div><img id="coShotPrev" alt="صورة الإيصال اللي اخترتها" hidden></div>`}
         <label for="coNotes">ملاحظات (اختياري)</label><textarea id="coNotes"></textarea>
         <div class="nw-sum" id="coSum"></div>
