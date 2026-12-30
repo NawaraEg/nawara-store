@@ -193,3 +193,19 @@ h1,h2,h3,.ttl{letter-spacing:.005em}
 .burst .bimg{display:block;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.65))}
 .burst .ni{box-shadow:none}
 .nlist .ni.ph{box-shadow:0 0 0 1px var(--line)}
+
+.burst{z-index:1}.burst.blab{z-index:3;font:800 12.5px/1.25 'Cairo',sans-serif;color:#f6ecd2;background:rgba(12,11,10,.86);border:1px solid rgba(226,201,143,.75);border-radius:999px;padding:3px 10px;white-space:nowrap;text-shadow:none;box-shadow:0 6px 14px -6px rgba(0,0,0,.8)}@media(max-width:440px){.burst.blab{font-size:12px;padding:2px 8px}}
+
+/* arched product card (from the merged sample) */
+.pcard{min-width:0}
+.pstage{border-radius:50% 50% 22px 22px/34% 34% 22px 22px!important;background:radial-gradient(75% 65% at 50% 48%,#fffdf8 0%,#f7f0e1 55%,#efe5cf 100%)!important;border:1px solid #e3dccd}
+.pstage .glow{background:radial-gradient(40% 35% at 50% 50%,rgba(176,141,74,.22),transparent 70%)}
+.pstage .core{box-shadow:0 0 0 6px rgba(176,141,74,.22),0 24px 44px -22px rgba(60,45,20,.55)!important}
+.burst .bimg{filter:drop-shadow(0 10px 12px rgba(60,45,20,.35))!important}
+.obar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;background:#1f4a3a;color:#fff;border-radius:18px;padding:10px 10px 10px 16px}
+[dir=rtl] .obar{padding:10px 16px 10px 10px}
+.obar b{font-size:19px}.obar s{margin-inline-start:8px;color:#b9cbbf;font-size:13px}
+.obar button{min-height:46px;padding:0 22px;border-radius:12px;border:0;background:#d9c08a;color:#14243b;font:800 15px 'Cairo',sans-serif}
+.pc .nw-im{border-radius:50% 50% 14px 14px/38% 38% 14px 14px!important;border:1px solid var(--line)}
+
+.hd-top{grid-template-columns:auto 1fr auto;gap:6px}@media(min-width:640px){.hd-top{grid-template-columns:1fr auto 1fr}.hd-top>.ic:first-child{justify-self:start}.hd-r{justify-self:end}}@media(max-width:420px){.lng{height:36px;padding:0 10px;font-size:13px}.lng svg{display:none}.logo small{display:none}.logo b{font-size:21px}}.hd-r{display:flex;align-items:center;gap:8px}.lng{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;background:#111;color:#e2c98f;border:1px solid #111;font:800 14px/1 "Cairo",sans-serif;text-decoration:none;white-space:nowrap}.lng svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}.lng:hover{background:#000}

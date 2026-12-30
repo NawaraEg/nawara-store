@@ -62,13 +62,14 @@ document.getElementById('more').onclick=()=>{N+=12;draw()};
 /* perfume page */
 function page(id){const p=NW.ALL[id];const el=document.getElementById('page');if(!p){location.hash='#/';return}
  const nk=NO[p.id]||NT.of(p);const px=PX[p.id]||NT.pics(p);
- const W=Math.min(innerWidth-32,560);const R=W*.37;
+ const W=Math.min(innerWidth-32,560);const R=W*.355;
  const bursts=px.slice(0,7).map((it,i,a)=>{const ang=(-90+360/a.length*i)*Math.PI/180;const x=Math.round(Math.cos(ang)*R),y=Math.round(Math.sin(ang)*R*1.02);
-  return `<span class="burst" style="--x:${x}px;--y:${y}px;--dx:${(i%2?1:-1)*(5+i*2)}px;--dy:${(i%3-1)*7}px;--d:${(.3+i*.13).toFixed(2)}s;--s:${a.length>5?52:60}px">${it.photo?`<img class="bimg" src="${it.photo}" alt="${it.ar}" style="width:${a.length>5?78:92}px;height:${a.length>5?78:92}px">`:pic(it,56)}<span>${it.ar}</span></span>`}).join('');
+  const sm=W<440,S=sm?(a.length>5?54:62):(a.length>5?76:88),fv=`--dx:${(i%2?1:-1)*(5+i*2)}px;--dy:${(i%3-1)*7}px;--d:${(.3+i*.13).toFixed(2)}s`,ly=y<0?y-Math.round(S/2)-(sm?11:13):y+Math.round(S/2)+(sm?11:13);
+  return `<span class="burst" style="--x:${x}px;--y:${y}px;${fv};--s:${S}px">${it.photo?`<img class="bimg" src="${it.photo}" alt="" style="width:${S}px;height:${S}px">`:pic(it,Math.round(S*.72))}</span><span class="burst blab" style="--x:${x}px;--y:${ly}px;${fv}">${it.ar}</span>`}).join('');
  const rel=P.filter(x=>x.id!==p.id&&x.grade===p.grade&&(NO[x.id]||[]).some(k=>nk.includes(k))).slice(0,4);
  const wa=`https://wa.me/${D.C.whatsappNumber}?text=${encodeURIComponent(NW.plain(`Hello ${D.C.brandName}\nI would like to order: ${p.name} [${grade(p)}] (${p.size}) — ${fmt(p.price)} EGP`))}`;
  el.innerHTML=`<button type="button" class="back" id="back">← Back to store</button>
- <div class="ppg"><div class="pstage"><div class="glow"></div><div class="core">${img(p.gift?p.gift[0]:p)}</div>${bursts}</div>
+ <div class="ppg"><div class="pcard"><div class="pstage"><div class="glow"></div><div class="core">${img(p.gift?p.gift[0]:p)}</div>${bursts}</div><div class="obar"><span><b class="num">${fmt(p.price)} EGP</b>${p.oldPrice?`<s class="num">${fmt(p.oldPrice)} EGP</s>`:''}</span><button type="button" data-buy="${p.id}">Order now</button></div></div>
  <div class="ppx"><span class="gp">${grade(p)}</span><h1>${esc(dn(p.name))}</h1><div class="mt">${NW.GENDER[p.gender]||''} · ${esc(p.size)}</div>
  <div class="pr"><b class="num">${fmt(p.price)} EGP</b>${p.oldPrice?`<s class="num">${fmt(p.oldPrice)} EGP</s>`:''}</div>
  <div class="act">${ctl(p,true)}<a class="wa" href="${wa}" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a></div>
@@ -91,3 +92,5 @@ NW.onChange(redraw);document.addEventListener('nw-redraw',redraw);
 giftBox();draw();rails();finder();bar();route();
 document.getElementById('rv').innerHTML=D.R.map(r=>`<div dir="rtl" lang="ar"><span class="st" aria-label="${r.rating} of 5">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span><b>${esc(r.name)}</b><small>${esc(r.gov)} · <bdi dir="ltr">${esc(r.product)}</bdi></small><p>${esc(r.text)}</p></div>`).join('');
 const TL=['Delivery to every governorate in Egypt','50% deposit, rest on delivery, or pay online','Exchange within 3 days if the pack is sealed'];let ti=0;setInterval(()=>{ti=(ti+1)%3;document.getElementById('d6bar').textContent=TL[ti]},3500);
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b)return;e.preventDefault();const id=Number(b.dataset.buy);if(!NW.cart()[id])NW.add(id,1);NW.openCheckout()});
