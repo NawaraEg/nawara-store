@@ -1,13 +1,13 @@
-<!-- Nawara Store | Last Updated: 2026-12-30 16:49 UTC -->
+<!-- Nawara Store | Last Updated: 2026-12-30 20:20 UTC -->
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nawara نوارة | عطور وبرفانات أونلاين في مصر — سيت هدايا وعطور أصلية</title>
   <meta name="description" content="نوارة (نواره) استور عطور وبرفانات: برفانات أصلية من عساف ولطافة ورصاصي، بدائل اقتصادية مستوحاة من أشهر الروائح، وسيت وبوكسات هدايا. توصيل لكل محافظات مصر وشحن مجاني في إسكندرية." />
   <link rel="canonical" href="https://nawaraeg.github.io/nawara-store/" />
-  <meta name="theme-color" content="#14243b" />
+  <meta name="theme-color" content="#111111" />
   <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png" />
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
@@ -29,46 +29,53 @@
   <link rel="stylesheet" href="assets/nw-store.css" />
 </head>
 <body>
-<div class="bar" id="d4bar">التوصيل لجميع محافظات مصر</div>
+<div class="bar" id="d6bar">Delivery to every governorate in Egypt</div>
 <header class="hd">
   <div class="hd-top">
-    <a class="ic" href="#/" aria-label="الرئيسية"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/></svg></a>
-    <a class="logo" href="#/"><b>NAWARA</b><small>BAGS &amp; FRAGRANCES</small></a>
-    <button class="ic" type="button" data-open-cart aria-label="السلة"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt num" data-cart-count>0</span></button>
+    <a class="ic" href="#/" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/></svg></a>
+    <a class="logo" href="#/"><img src="img/nawara-logo.jpg" alt=""><span><b>NAWARA</b><small>BAGS &amp; FRAGRANCES</small></span></a>
+    <button class="ic" type="button" data-open-cart aria-label="Bag"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt num" data-cart-count>0</span></button>
   </div>
-  <label class="sb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="دوّر على عطرك باسمه أو الماركة" aria-label="ابحث"></label>
+  <label class="sb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search by perfume, brand or note" aria-label="Search"></label>
 </header>
 <div id="home">
-  <nav class="chips" id="chips" aria-label="الأقسام"></nav>
+  <section class="hb">
+    <img src="img/yara-set-lattafa-inspired.jpg" alt="Yara Set by Nawara">
+    <div class="hbx"><span class="kick">NAWARA BOUTIQUE</span><h1>Know a scent<br>by its notes</h1><p>Pick the notes you love and we show you the perfumes that hold them.</p><div class="cta"><a class="a" href="#finder">Find your scent</a><a class="b" href="#all">Shop all</a></div></div>
+  </section>
   <main class="wrap">
-    <section class="hero">
-      <div class="arch"><img src="img/yara-set-lattafa-inspired.jpg" alt="Yara Set من نوارة"></div>
-      <div class="hx">
-        <span class="eb">عطور أصلية وبدائل مستوحاة</span>
-        <h1>اختار عطرك<br>واطلبه في دقيقة</h1>
-        <p>ضيف للسلة واكتب بياناتك، والطلب بيوصلنا على واتساب على طول.</p>
-        <div class="cta"><a class="a" href="#all">تسوق الآن</a><a class="b" href="#giftbox">صمّم بوكس هدية</a></div>
-      </div>
+    <div class="h2 c"><span class="kick">SHOP BY</span><h2>Shop by</h2></div>
+    <div class="tiles" id="tiles"></div>
+    <section class="finder" id="finder">
+      <div class="h2 c"><span class="kick">CHOOSE YOUR SCENT</span><h2>Find your scent by its notes</h2><p class="sub">Tap up to 3 notes and the bottle fills with them.</p></div>
+      <div class="wheel" id="wheel"></div>
+      <div class="tg" id="tgTime"><button type="button" data-tm="all" aria-pressed="true">Any time</button><button type="button" data-tm="day"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Day</button><button type="button" data-tm="night"><svg viewBox="0 0 24 24"><path d="M20 15A8 8 0 1 1 9 4a6.5 6.5 0 0 0 11 11z"/></svg>Night</button></div>
+      <div class="tg" id="tgWho"><button type="button" data-who="all" aria-pressed="true">All</button><button type="button" data-who="women">Women</button><button type="button" data-who="men">Men</button><button type="button" data-who="unisex">Unisex</button></div>
+      <div class="fres" id="fres"></div>
     </section>
-    <div class="trust"><div><b>توصيل لكل مصر</b>كل المحافظات</div><div><b>حجز 50%</b>والباقي عند الاستلام</div><div><b>استبدال 3 أيام</b>لو العبوة مقفولة</div></div>
-    <div class="h2"><h2>الأكثر طلباً</h2><span>اختيارات عملاء نوارة</span></div>
-    <div class="grid" id="best"></div>
+    <section class="dnx">
+      <a class="dnban" href="#day"><img src="img/vanilla-and-juicy-apple-set-3x30ml-kayali-inspired.jpg" alt="" loading="lazy"><span><small>BY DAY</small><b>Day</b>Morning, work and university</span></a>
+      <div class="rail" id="day"></div>
+      <a class="dnban n" href="#night"><img src="img/private-2-december-100ml-inspired.jpg" alt="" loading="lazy"><span><small>BY NIGHT</small><b>Night</b>Evenings and occasions</span></a>
+      <div class="rail" id="night"></div>
+    </section>
+    <div class="h2 c"><span class="kick">BRANDS</span><h2>Shop by brand</h2></div>
+    <div class="brands" id="brands"></div>
     <section class="gb" id="giftbox"></section>
-    <section class="gift" id="gifts">
-      <div class="gx"><h2>باقات جاهزة</h2><p>بوكسات متغلفة تنفع هدية على طول.</p><div id="bundles"></div></div>
-      <div class="gp"><img src="img/vanilla-and-juicy-apple-set-3x30ml-kayali-inspired.jpg" alt="طقم Kayali من نوارة" loading="lazy"></div>
-    </section>
-    <div class="h2" id="all"><h2 id="allT">كل العطور</h2><span id="allN" class="num"></span></div>
+    <section id="gifts"><div class="h2"><h2>Ready bundles</h2><span>Special price</span></div><div id="bundles"></div></section>
+    <div class="h2" id="all"><h2 id="allT">All perfumes</h2><span id="allN" class="num"></span></div>
+    <div class="tabs" id="tabs"></div>
     <div class="grid" id="grid"></div>
-    <button type="button" class="more" id="more">عرض المزيد</button>
-    <div class="h2"><h2>آراء العملاء</h2><span>تقييم 4.9 من 5</span></div>
+    <button type="button" class="more" id="more">Show more</button>
+    <div class="h2 c"><span class="kick">REVIEWS</span><h2>Customer reviews</h2><p class="sub">Rated 4.9 out of 5</p></div>
     <div class="rv" id="rv"></div>
   </main>
 </div>
 <main class="wrap pp" id="page" hidden></main>
-<footer class="foot"><b>NAWARA</b><p>عطور ومجموعات هدايا · توصيل لكل محافظات مصر</p><p><a href="https://www.instagram.com/nawara_boutique_eg/" target="_blank" rel="noopener noreferrer">@nawara_boutique_eg</a></p></footer>
-<div class="cbar" id="cbar"><button type="button" class="l" data-open-cart><i class="num" data-cart-count>0</i><span><b class="num" data-cart-sum>0</b><small>شحن مجاني جوه إسكندرية أو فوق 1,500 ج.م</small></span></button><button type="button" class="go" data-checkout>اطلب الآن</button></div>
+<footer class="foot"><b>NAWARA</b><p>Perfumes and gift sets · Delivery across Egypt</p><p><a href="https://www.instagram.com/nawara_boutique_eg/" target="_blank" rel="noopener noreferrer">@nawara_boutique_eg</a></p></footer>
+<div class="cbar" id="cbar"><button type="button" class="l" data-open-cart><i class="num" data-cart-count>0</i><span><b class="num" data-cart-sum>0</b><small>Free shipping in Alexandria or over 1,500 EGP</small></span></button><button type="button" class="go" data-checkout>Order now</button></div>
 
-<script>window.NW_LIVE=true;window.NW_TRANSFER="0122 687 1041";</script>
-<script src="assets/nw-data.js"></script><script src="assets/nw-core.js"></script><script src="assets/nw-store.js"></script>
+<script>window.NW_LANG="en";window.NW_LIVE=true;window.NW_NOEMOJI=true;window.NW_TRANSFER="0122 687 1041";</script>
+<script src="assets/nw-data.js"></script><script src="assets/nw-notes.js"></script><script src="assets/nw-core.js"></script>
+<script>NW.init();</script><script src="assets/nw-store.js"></script>
 </body></html>

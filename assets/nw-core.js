@@ -9,7 +9,7 @@
   function setGift(ids) {
     const ch = ids.map((i) => GPOOL.find((g) => g.id === Number(i)) || GPOOL[0]);
     const names = ch.map((g) => g.name.split("—")[0].trim());
-    ALL[901] = { id: 901, name: `🎁 بوكس هدية 3 برفانات 30 مل (${names.join(" + ")})`, price: 690, oldPrice: 735, grade: "High Quality", gender: "unisex", isSet: true, size: "3 × 30 مل", img: ch[0].img, gift: ch, ing: [["زهر البرتقال والفانيليا","#f6bd60"],["الغاردينيا والسكر البني","#f4a6a6"],["الخوخ والبرتقال الأحمر","#f28482"],["المسك والأخشاب الدافئة","#8d6e63"]], occ: ["gift","morning","university","evening"] };
+    ALL[901] = { id: 901, name: `Gift box of 3 × 30 ml perfumes (${names.join(" + ")})`, price: 690, oldPrice: 735, grade: "High Quality", gender: "unisex", isSet: true, size: "3 × 30 ml", img: ch[0].img, gift: ch, ing: [["زهر البرتقال والفانيليا","#f6bd60"],["الغاردينيا والسكر البني","#f4a6a6"],["الخوخ والبرتقال الأحمر","#f28482"],["المسك والأخشاب الدافئة","#8d6e63"]], occ: ["gift","morning","university","evening"], ing_en: [["orange blossom & vanilla","#f6bd60"],["gardenia & brown sugar","#f4a6a6"],["peach & blood orange","#f28482"],["musk & warm woods","#8d6e63"]] };
     try { localStorage.setItem(window.NW_LIVE ? "nawara_gift_v2" : "nawara_sample_gift", JSON.stringify(ch.map((g) => g.id))); } catch (e) {}
     return ALL[901];
   }
@@ -19,9 +19,10 @@
   let cart = {};
   try { cart = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
   const listeners = [];
-  const GOV = ["الإسكندرية","القاهرة","الجيزة","القليوبية","البحيرة","كفر الشيخ","الغربية","المنوفية","الدقهلية","دمياط","الشرقية","بورسعيد","الإسماعيلية","السويس","مطروح","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","شمال سيناء","جنوب سيناء"];
-  const PAY = ["حجز 50% مسبقاً (InstaPay / محفظة) والباقي عند الاستلام","تحويل كامل InstaPay","تحويل كامل Vodafone Cash","محافظ إلكترونية (Orange / Etisalat / WE Pay)","تحويل بنكي"];
-  const GENDER = { women: "حريمي", men: "رجالي", unisex: "للجنسين" };
+  const GOV_AR = ["الإسكندرية","القاهرة","الجيزة","القليوبية","البحيرة","كفر الشيخ","الغربية","المنوفية","الدقهلية","دمياط","الشرقية","بورسعيد","الإسماعيلية","السويس","مطروح","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","شمال سيناء","جنوب سيناء"];
+  const GOV = ["Alexandria","Cairo","Giza","Qalyubia","Beheira","Kafr El Sheikh","Gharbia","Monufia","Dakahlia","Damietta","Sharqia","Port Said","Ismailia","Suez","Matrouh","Faiyum","Beni Suef","Minya","Asyut","Sohag","Qena","Luxor","Aswan","Red Sea","New Valley","North Sinai","South Sinai"];
+  const PAY = ["50% deposit now (InstaPay / wallet), rest on delivery","Full InstaPay transfer","Full Vodafone Cash transfer","Mobile wallets (Orange / Etisalat / WE Pay)","Bank transfer"];
+  const GENDER = { women: "Women", men: "Men", unisex: "Unisex" };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fmt = (n) => Number(n || 0).toLocaleString("en-US");
 
@@ -35,14 +36,15 @@
   function img(p, cls) {
     return `<div class="nw-im ${cls || ""}">${ph(p)}<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()"></div>`;
   }
-  const grade = (p) => (D.G[p.grade] || D.G["Mirror Original"]).label;
+  const grade = (p) => { const l = (D.G[p.grade] || D.G["Mirror Original"]).label; return window.NW_NOEMOJI ? plain(l) : l; };
+  const dn = (s) => (window.NW_NOEMOJI ? plain(String(s)) : String(s));
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} listeners.forEach((f) => f()); };
   function add(id, d = 1) {
     id = Number(id);
     cart[id] = Math.max(0, (cart[id] || 0) + d);
     if (!cart[id]) delete cart[id];
     save();
-    if (d > 0) toast("اتضاف للسلة ✓");
+    if (d > 0) toast("Added to bag");
   }
   const items = () => Object.keys(cart).map((id) => ({ p: ALL[id], q: cart[id] })).filter((x) => x.p);
   const count = () => items().reduce((s, x) => s + x.q, 0);
@@ -50,24 +52,24 @@
   function shipping(gov) {
     const s = subtotal();
     if (!s) return { free: false, label: "—" };
-    if (gov === D.C.freeShippingGov) return { free: true, label: "مجاني (محافظة الإسكندرية)" };
-    if (s >= D.C.freeShippingThreshold) return { free: true, label: "مجاني (طلب فوق 1,500 ج.م)" };
-    return { free: false, label: D.C.shippingNote };
+    if (gov === "Alexandria") return { free: true, label: "Free (Alexandria)" };
+    if (s >= D.C.freeShippingThreshold) return { free: true, label: "Free (order over 1,500 EGP)" };
+    return { free: false, label: "To be confirmed" };
   }
   function orderText(f) {
-    const L = ["مرحباً " + D.C.brandName, "أرغب في تأكيد الطلب التالي:"];
-    items().forEach(({ p, q }) => L.push(`• ${p.name} [${grade(p)}] (${p.size}) × ${q} — ${fmt(p.price * q)} ج.م`));
+    const L = ["Hello " + D.C.brandName, "I would like to confirm this order:"];
+    items().forEach(({ p, q }) => L.push(`• ${p.name_en || p.name} [${grade(p)}] (${p.size_en || p.size}) × ${q} — ${fmt(p.price * q)} EGP`));
     const sh = shipping(f && f.gov);
-    L.push("---", `المجموع: ${fmt(subtotal())} ج.م`, `الشحن: ${sh.label}`);
+    L.push("---", `Total: ${fmt(subtotal())} EGP`, `Shipping: ${sh.label}`);
     if (f) {
-      if (f.name) L.push("الاسم: " + f.name);
-      if (f.phone) L.push("الموبايل: " + f.phone);
-      if (f.gov) L.push("المحافظة: " + f.gov);
-      if (f.addr) L.push("العنوان: " + f.addr);
-      if (f.notes) L.push("ملاحظات: " + f.notes);
-      if (f.pay) L.push("طريقة السداد: " + f.pay);
-      if (f.ref) L.push("رقم مرجع التحويل: " + f.ref);
-      if (f.sender) L.push("اسم صاحب التحويل: " + f.sender);
+      if (f.name) L.push("Name: " + f.name);
+      if (f.phone) L.push("Mobile: " + f.phone);
+      if (f.gov) L.push("Governorate: " + f.gov);
+      if (f.addr) L.push("Address: " + f.addr);
+      if (f.notes) L.push("Notes: " + f.notes);
+      if (f.pay) L.push("Payment: " + f.pay);
+      if (f.ref) L.push("Transfer reference: " + f.ref);
+      if (f.sender) L.push("Sender name: " + f.sender);
     }
     return L.join("\n");
   }
@@ -83,38 +85,37 @@
     const w = document.createElement("div");
     w.innerHTML = `
     <div id="nwCart" class="nw-layer" hidden><div class="nw-drawer" role="dialog" aria-modal="true" aria-labelledby="nwCartT">
-      <div class="nw-dh"><h3 id="nwCartT">السلة</h3><button type="button" class="nw-x" data-close aria-label="إغلاق">✕</button></div>
+      <div class="nw-dh"><h3 id="nwCartT">Your bag</h3><button type="button" class="nw-x" data-close aria-label="Close">✕</button></div>
       <div id="nwCartList" class="nw-cl"></div>
-      <div class="nw-cf"><div class="nw-row"><span>المجموع</span><b id="nwCartSum">0 ج.م</b></div>
-        <p class="nw-small">شحن مجاني جوه إسكندرية أو للطلب فوق 1,500 ج.م</p>
-        ${LIVE ? `<button type="button" class="nw-btn" id="nwGoCheckout">إتمام الطلب</button><p class="nw-small">بتكتب بياناتك، وبعدها الطلب بيتبعت لنا على واتساب.</p>` : `<button type="button" class="nw-btn" id="nwGoCheckout">إتمام الطلب من الموقع</button>
-        <button type="button" class="nw-btn ghost" id="nwGoWa">أو اطلب عبر واتساب</button>`}</div>
+      <div class="nw-cf"><div class="nw-row"><span>Total</span><b id="nwCartSum">0 EGP</b></div>
+        <p class="nw-small">Free shipping in Alexandria or on orders over 1,500 EGP</p>
+        ${LIVE ? `<button type="button" class="nw-btn" id="nwGoCheckout">Checkout</button><p class="nw-small">Enter your details, then your order is sent to us on WhatsApp.</p>` : `<button type="button" class="nw-btn" id="nwGoCheckout">Checkout</button>`}</div>
     </div></div>
     <div id="nwCo" class="nw-layer center" hidden><div class="nw-sheet" role="dialog" aria-modal="true" aria-labelledby="nwCoT">
-      <div class="nw-dh"><h3 id="nwCoT">بيانات الطلب</h3><button type="button" class="nw-x" data-close aria-label="إغلاق">✕</button></div>
+      <div class="nw-dh"><h3 id="nwCoT">Order details</h3><button type="button" class="nw-x" data-close aria-label="Close">✕</button></div>
       <form id="nwForm" novalidate>
-        <label for="coName">الاسم</label><input id="coName" autocomplete="name">
-        <label for="coPhone">رقم الموبايل</label><input id="coPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"><div class="nw-err" id="coErr"></div>
-        <label for="coGov">المحافظة</label><select id="coGov"><option value="">اختار المحافظة</option>${GOV.map((g) => `<option>${g}</option>`).join("")}</select>
-        <label for="coAddr">العنوان بالتفصيل</label><input id="coAddr" autocomplete="street-address">
-        <label for="coPay">طريقة السداد</label><select id="coPay">${PAY.map((g) => `<option>${g}</option>`).join("")}</select>
-        <label for="coRef">رقم مرجع التحويل</label><input id="coRef" inputmode="text" autocomplete="off" placeholder="الرقم اللي في رسالة أو إيصال التحويل"><div class="nw-err" id="coRefErr"></div>
-        <label for="coSender">اسم صاحب التحويل</label><input id="coSender" autocomplete="off" placeholder="الاسم اللي التحويل طالع بيه"><div class="nw-err" id="coSenderErr"></div>
-${LIVE ? (window.NW_TRANSFER ? `<div class="nw-tr"><b>التحويل</b><p>حوّل المبلغ (أو 50% منه لو اخترت الحجز) على InstaPay:</p><div class="nw-trn" dir="ltr">${esc(window.NW_TRANSFER)}</div><p class="nw-small">ده رقم التحويل، مش رقم الواتساب. اكتب تحت رقم مرجع التحويل واسم صاحبه.</p></div>` : "") : `        <div class="nw-tr"><b>التحويل</b><p>حوّل المبلغ (أو 50% منه لو اخترت الحجز) على رقم التحويل:</p><div class="nw-trn" dir="ltr">رقم التحويل هيتحط هنا</div><p class="nw-small">ده مش رقم الواتساب.</p>
-        <label for="coShot">صورة إيصال التحويل (سكرين شوت)</label><input id="coShot" type="file" accept="image/*"><div class="nw-err" id="coShotErr"></div><img id="coShotPrev" alt="صورة الإيصال اللي اخترتها" hidden></div>`}
-        <label for="coNotes">ملاحظات (اختياري)</label><textarea id="coNotes"></textarea>
+        <label for="coName">Name</label><input id="coName" autocomplete="name">
+        <label for="coPhone">Mobile number</label><input id="coPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"><div class="nw-err" id="coErr"></div>
+        <label for="coGov">Governorate</label><select id="coGov"><option value="">Choose governorate</option>${GOV.map((g) => `<option>${g}</option>`).join("")}</select>
+        <label for="coAddr">Full address</label><input id="coAddr" autocomplete="street-address">
+        <label for="coPay">Payment method</label><select id="coPay">${PAY.map((g) => `<option>${g}</option>`).join("")}</select>
+        <label for="coRef">Transfer reference number</label><input id="coRef" inputmode="text" autocomplete="off" placeholder="The number on your transfer message or receipt"><div class="nw-err" id="coRefErr"></div>
+        <label for="coSender">Sender name</label><input id="coSender" autocomplete="off" placeholder="The name the transfer was sent from"><div class="nw-err" id="coSenderErr"></div>
+${LIVE ? (window.NW_TRANSFER ? `<div class="nw-tr"><b>Transfer</b><p>Send the amount (or 50% of it if you chose the deposit) by InstaPay to:</p><div class="nw-trn" dir="ltr">${esc(window.NW_TRANSFER)}</div><p class="nw-small">This is the transfer number, not the WhatsApp number. Enter the transfer reference and sender name below.</p></div>` : "") : `        <div class="nw-tr"><b>Transfer</b><p>Send the amount (or 50% of it if you chose the deposit) to the transfer number:</p><div class="nw-trn" dir="ltr">The transfer number goes here</div><p class="nw-small">This is not the WhatsApp number.</p>
+        <label for="coShot">Transfer receipt (screenshot)</label><input id="coShot" type="file" accept="image/*"><div class="nw-err" id="coShotErr"></div><img id="coShotPrev" alt="Chosen receipt" hidden></div>`}
+        <label for="coNotes">Notes (optional)</label><textarea id="coNotes"></textarea>
         <div class="nw-sum" id="coSum"></div>
-        ${LIVE ? `<button type="submit" class="nw-btn">ابعت الطلب على واتساب</button><p class="nw-small">هيفتحلك واتساب برسالة فيها الطلب وبياناتك. دوس إرسال عشان يوصلنا.</p>` : `<button type="submit" class="nw-btn">تأكيد الطلب</button>
-        <p class="nw-small">في العينة دي الطلب وصورة الإيصال مش بيتبعتوا لأي حد.</p>`}
+        ${LIVE ? `<button type="submit" class="nw-btn">Send order on WhatsApp</button><p class="nw-small">WhatsApp opens with a message holding your order and details. Press send so it reaches us.</p>` : `<button type="submit" class="nw-btn">Confirm order</button>
+        <p class="nw-small">In this sample the order and receipt are not sent to anyone.</p>`}
       </form>
-      <div class="nw-ok" id="nwOk" hidden>${LIVE ? `<b>فتحنالك واتساب</b><p>ابعت الرسالة اللي اتكتبت عشان طلبك يوصلنا. لو واتساب مفتحش، دوس هنا:</p><a class="nw-btn" id="nwWaAgain" href="#" target="_blank" rel="noopener noreferrer" style="display:grid;place-items:center">افتح واتساب</a>` : `<b>تم استلام طلبك ✓</b><p>هنكلمك على رقمك قريب لتأكيد الطلب والشحن.</p><p class="nw-small">(في العينة الطلب مش بيتبعت)</p>`}</div>
+      <div class="nw-ok" id="nwOk" hidden>${LIVE ? `<b>WhatsApp is open</b><p>Send the prepared message so your order reaches us. If WhatsApp did not open, tap here:</p><a class="nw-btn" id="nwWaAgain" href="#" target="_blank" rel="noopener noreferrer" style="display:grid;place-items:center">Open WhatsApp</a>` : `<b>Order received</b><p>We will call you soon to confirm.</p>`}</div>
     </div></div>`;
     document.body.appendChild(w);
     document.querySelectorAll(".nw-layer").forEach((l) => l.addEventListener("click", (e) => { if (e.target === l || e.target.closest("[data-close]")) l.hidden = true; }));
     addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".nw-layer").forEach((l) => (l.hidden = true)); });
     document.getElementById("nwGoCheckout").onclick = openCheckout;
     const goWa = document.getElementById("nwGoWa"); if (goWa) goWa.onclick = () => {
-      if (!count()) return toast("أضف منتج واحد على الأقل للسلة أولاً");
+      if (!count()) return toast("Add at least one item to your bag first");
       window.open(`https://wa.me/${D.C.whatsappNumber}?text=${encodeURIComponent(plain(orderText()))}`, "_blank", "noopener,noreferrer");
     };
     const form = document.getElementById("nwForm");
@@ -124,8 +125,8 @@ ${LIVE ? (window.NW_TRANSFER ? `<div class="nw-tr"><b>التحويل</b><p>حو�
       const f = e.target.files && e.target.files[0], pv = document.getElementById("coShotPrev"), er = document.getElementById("coShotErr");
       er.textContent = ""; pv.hidden = true;
       if (!f) return;
-      if (!/^image\//.test(f.type)) { er.textContent = "لازم تكون صورة"; e.target.value = ""; return; }
-      if (f.size > 8 * 1024 * 1024) { er.textContent = "الصورة كبيرة، أقصى حجم 8 ميجا"; e.target.value = ""; return; }
+      if (!/^image\//.test(f.type)) { er.textContent = "It must be an image"; e.target.value = ""; return; }
+      if (f.size > 8 * 1024 * 1024) { er.textContent = "Image too large, 8 MB max"; e.target.value = ""; return; }
       try { pv.src = URL.createObjectURL(f); pv.hidden = false; } catch (x) {}
     });
     form.addEventListener("submit", (e) => {
@@ -133,15 +134,15 @@ ${LIVE ? (window.NW_TRANSFER ? `<div class="nw-tr"><b>التحويل</b><p>حو�
       const v = (id) => document.getElementById(id).value.trim();
       const ph = v("coPhone").replace(/\D/g, ""), er = document.getElementById("coErr");
       er.textContent = "";
-      if (!v("coName")) { document.getElementById("coName").focus(); return toast("اكتب الاسم"); }
-      if (!/^01[0125]\d{8}$/.test(ph)) { er.textContent = "اكتب رقم موبايل مصري من 11 رقم"; return document.getElementById("coPhone").focus(); }
-      if (!v("coGov")) { document.getElementById("coGov").focus(); return toast("اختار المحافظة"); }
-      if (!v("coAddr")) { document.getElementById("coAddr").focus(); return toast("اكتب العنوان"); }
+      if (!v("coName")) { document.getElementById("coName").focus(); return toast("Enter your name"); }
+      if (!/^01[0125]\d{8}$/.test(ph)) { er.textContent = "Enter an 11-digit Egyptian mobile number"; return document.getElementById("coPhone").focus(); }
+      if (!v("coGov")) { document.getElementById("coGov").focus(); return toast("Choose your governorate"); }
+      if (!v("coAddr")) { document.getElementById("coAddr").focus(); return toast("Enter your address"); }
       ["coRefErr","coSenderErr"].forEach((i) => (document.getElementById(i).textContent = ""));
-      if (!v("coRef")) { document.getElementById("coRefErr").textContent = "اكتب رقم مرجع التحويل"; return document.getElementById("coRef").focus(); }
-      if (!v("coSender")) { document.getElementById("coSenderErr").textContent = "اكتب اسم صاحب التحويل"; return document.getElementById("coSender").focus(); }
+      if (!v("coRef")) { document.getElementById("coRefErr").textContent = "Enter the transfer reference number"; return document.getElementById("coRef").focus(); }
+      if (!v("coSender")) { document.getElementById("coSenderErr").textContent = "Enter the sender name"; return document.getElementById("coSender").focus(); }
       const shot = document.getElementById("coShot");
-      if (shot && (!shot.files || !shot.files.length)) { document.getElementById("coShotErr").textContent = "ارفع صورة إيصال التحويل"; return shot.focus(); }
+      if (shot && (!shot.files || !shot.files.length)) { document.getElementById("coShotErr").textContent = "Upload the transfer receipt"; return shot.focus(); }
       if (LIVE) {
         const url = `https://wa.me/${D.C.whatsappNumber}?text=${encodeURIComponent(plain(orderText({ name: v("coName"), phone: ph, gov: v("coGov"), addr: v("coAddr"), notes: v("coNotes"), pay: v("coPay"), ref: v("coRef"), sender: v("coSender") })))}`;
         document.getElementById("nwWaAgain").href = url;
@@ -156,16 +157,16 @@ ${LIVE ? (window.NW_TRANSFER ? `<div class="nw-tr"><b>التحويل</b><p>حو�
     const list = document.getElementById("nwCartList");
     if (!list) return;
     const it = items();
-    list.innerHTML = it.length ? it.map(({ p, q }) => `<div class="nw-ci">${img(p, "sq")}<div class="nw-cn"><b>${esc(p.name)}</b><small>${grade(p)} · ${esc(p.size)}</small><span>${fmt(p.price * q)} ج.م</span></div>
-      <div class="nw-q"><button type="button" data-q="${p.id}" data-d="1" aria-label="زود">+</button><span>${q}</span><button type="button" data-q="${p.id}" data-d="-1" aria-label="قلل">−</button></div></div>`).join("")
-      : `<p class="nw-empty">السلة فاضية. اختار عطرك وضيفه.</p>`;
-    document.getElementById("nwCartSum").textContent = fmt(subtotal()) + " ج.م";
+    list.innerHTML = it.length ? it.map(({ p, q }) => `<div class="nw-ci">${img(p, "sq")}<div class="nw-cn"><b>${esc(dn(p.name_en || p.name))}</b><small>${grade(p)} · ${esc(p.size_en || p.size)}</small><span>${fmt(p.price * q)} EGP</span></div>
+      <div class="nw-q"><button type="button" data-q="${p.id}" data-d="1" aria-label="Add one">+</button><span>${q}</span><button type="button" data-q="${p.id}" data-d="-1" aria-label="Remove one">−</button></div></div>`).join("")
+      : `<p class="nw-empty">Your bag is empty. Choose a perfume and add it.</p>`;
+    document.getElementById("nwCartSum").textContent = fmt(subtotal()) + " EGP";
     document.querySelectorAll("[data-cart-count]").forEach((e) => { e.textContent = count(); e.classList.toggle("has", count() > 0); });
-    document.querySelectorAll("[data-cart-sum]").forEach((e) => (e.textContent = fmt(subtotal()) + " ج.م"));
+    document.querySelectorAll("[data-cart-sum]").forEach((e) => (e.textContent = fmt(subtotal()) + " EGP"));
   }
   function openCart() { document.getElementById("nwCart").hidden = false; }
   function openCheckout() {
-    if (!count()) return toast("أضف منتج واحد على الأقل للسلة أولاً");
+    if (!count()) return toast("Add at least one item to your bag first");
     document.getElementById("nwCart").hidden = true;
     const f = document.getElementById("nwForm"); f.hidden = false; document.getElementById("nwOk").hidden = true;
     document.getElementById("coSum").textContent = orderText({ gov: document.getElementById("coGov").value });
@@ -180,7 +181,7 @@ ${LIVE ? (window.NW_TRANSFER ? `<div class="nw-tr"><b>التحويل</b><p>حو�
   });
   const link = (p) => (p.slug ? `https://nawaraeg.github.io/nawara-store/p/${p.slug}.html` : "#");
   const minPrice = (list) => Math.min.apply(null, list.map((p) => p.price));
-  window.NW = { plain, orderText, D, P, ALL, setGift, GPOOL, items, GENDER, esc, fmt, img, grade, add, count, subtotal, cart: () => cart, onChange: (f) => listeners.push(f), shortName, link, minPrice, openCart, openCheckout, init: shell,
+  window.NW = { dn, plain, orderText, D, P, ALL, setGift, GPOOL, items, GENDER, esc, fmt, img, grade, add, count, subtotal, cart: () => cart, onChange: (f) => listeners.push(f), shortName, link, minPrice, openCart, openCheckout, init: shell,
     filter(t) {
       return P.filter((p) => !t || t === "all" ? true : t === "original" ? p.grade === "Original" : t === "mirror" ? p.grade === "Mirror Original" : t === "hq" ? p.grade === "High Quality" : t === "set" ? p.isSet : t === "new" ? p.isNew : t === "women" || t === "men" ? p.gender === t : true);
     } };
